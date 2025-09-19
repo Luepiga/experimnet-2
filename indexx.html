@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Course Enrollment</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background-color: #eef2f3;
+}
+.container {
+  max-width: 750px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.1);
+}
+h1 {
+  text-align: center;
+  color: #2c3e50;
+}
+fieldset {
+  border: 1px solid #ccc;
+  margin-bottom: 20px;
+  padding: 20px;
+  border-radius: 6px;
+}
+legend {
+  font-weight: bold;
+  color: #2c3e50;
+  padding: 0 8px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+.form-group label {
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="date"],
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+.radio-group label,
+.checkbox-group label {
+  margin-right: 15px;
+}
+.button-group {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.button-group input[type="submit"],
+.button-group input[type="reset"] {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.button-group input[type="submit"] {
+  background-color: #3498db;
+  color: #fff;
+}
+.button-group input[type="reset"] {
+  background-color: #e74c3c;
+  color: #fff;
+}
+progress {
+  width: 100%;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Digital Course Enrollment Form</h1>
+  <form action="/enroll" method="post">
+    <fieldset>
+      <legend>Student Information</legend>
+      <div class="form-group">
+        <label for="studentName">Full Name:</label>
+        <input type="text" id="studentName" name="studentName" placeholder="Your full name" required>
+      </div>
+      <div class="form-group">
+        <label for="studentEmail">Email:</label>
+        <input type="email" id="studentEmail" name="studentEmail"
+               placeholder="name@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone:</label>
+        <input type="tel" id="phone" name="phone"
+               placeholder="123-456-7890"
+               pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" required>
+      </div>
+      <div class="form-group">
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" required>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Course Details</legend>
+      <div class="form-group">
+        <label for="courseSelect">Select Course:</label>
+        <select id="courseSelect" name="courseSelect" required>
+          <option value="">--Choose a course--</option>
+          <option value="webdev">Web Development</option>
+          <option value="datascience">Data Science</option>
+          <option value="ai">Artificial Intelligence</option>
+          <option value="cloud">Cloud Computing</option>
+          <option value="design">UI/UX Design</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Preferred Learning Mode:</label>
+        <div class="radio-group">
+          <input type="radio" id="online" name="learningMode" value="online" required>
+          <label for="online">Online</label>
+          <input type="radio" id="offline" name="learningMode" value="offline" required>
+          <label for="offline">Offline</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="startDate">Preferred Start Date:</label>
+        <input type="date" id="startDate" name="startDate" required>
+      </div>
+      <div class="form-group">
+        <label for="goals">Learning Goals:</label>
+        <textarea id="goals" name="goals" rows="4"
+                  placeholder="Describe what you hope to achieve from this course"
+                  required></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Preferences</legend>
+      <div class="form-group">
+        <label>Notifications:</label>
+        <div class="checkbox-group">
+          <input type="checkbox" id="notifyEmail" name="notifyEmail" value="email">
+          <label for="notifyEmail">Email Updates</label>
+          <input type="checkbox" id="notifySMS" name="notifySMS" value="sms">
+          <label for="notifySMS">SMS Alerts</label>
+          <input type="checkbox" id="notifyWhatsApp" name="notifyWhatsApp" value="whatsapp">
+          <label for="notifyWhatsApp">WhatsApp Notifications</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="form-group">
+      <label for="progress">Form Completion Progress:</label>
+      <progress id="progress" value="0" max="100"></progress>
+    </div>
+
+    <div class="button-group">
+      <input type="submit" value="Enroll Now">
+      <input type="reset" value="Clear Form">
+    </div>
+  </form>
+</div>
+</body>
+</html>
